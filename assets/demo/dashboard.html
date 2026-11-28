@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel · NS Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Nunito:ital,wght@1,800;1,900&display=swap">
+  <link rel="stylesheet" href="../ui/tokens.css">
+  <link rel="stylesheet" href="../ui/ui.css">
+  <style>
+    /* page-only layout, tokens only */
+    .pg-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--kl-space-4); }
+    .pg-main { display: grid; gap: var(--kl-space-5); grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: start; }
+    @media (max-width: 1180px) { .pg-main { grid-template-columns: minmax(0, 1fr); } }
+    .pg-table-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--kl-space-3); margin-top: var(--kl-space-4); }
+    .pg-row { cursor: pointer; }
+    .pg-name { display: flex; align-items: center; gap: var(--kl-space-3); font-weight: 800; }
+    .pg-side-foot { margin-top: var(--kl-space-6); }
+  </style>
+</head>
+<body class="kl-page">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a1 1 0 0 1 1-1h5l2 2.5h9a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-7z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .5 3.2 2 3.5 5"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 15l-3-3c1-4 4-8 12-9-1 8-5 11-9 12z"/><circle cx="14.5" cy="9.5" r="1.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m14 6 4 4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  </svg>
+
+  <div class="kl-shell">
+    <aside class="kl-shell-side">
+      <nav class="kl-side" aria-label="Gezinme">
+        <a class="kl-side-brand" href="gallery.html">NS <em>Design</em></a>
+        <div class="kl-side-section">Çalışma alanı</div>
+        <a class="kl-side-item" href="#" aria-current="page"><svg class="kl-ico"><use href="#i-home"/></svg><span>Özet</span></a>
+        <a class="kl-side-item" href="#"><svg class="kl-ico"><use href="#i-folder"/></svg><span>Projeler</span><span class="kl-badge is-quiet">24</span></a>
+        <a class="kl-side-item" href="#"><svg class="kl-ico"><use href="#i-inbox"/></svg><span>Gelen kutusu</span><span class="kl-badge is-acc">3</span></a>
+        <a class="kl-side-item" href="#"><svg class="kl-ico"><use href="#i-users"/></svg><span>Ekip</span></a>
+        <div class="kl-side-section">Hesap</div>
+        <a class="kl-side-item" href="#"><svg class="kl-ico"><use href="#i-gear"/></svg><span>Ayarlar</span></a>
+        <div class="pg-side-foot kl-row is-nowrap">
+          <span class="kl-avatar is-sm">EB</span>
+          <span class="kl-grow kl-small"><b>Enes</b><br><span class="kl-muted">Pro plan</span></span>
+          <button class="kl-btn is-ghost is-icon is-sm" type="button" id="theme" aria-label="Temayı değiştir"><svg class="kl-ico"><use href="#i-moon"/></svg></button>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="kl-shell-main">
+      <div class="kl-stack is-loose">
+        <div class="kl-stack is-tight">
+          <nav class="kl-crumbs" aria-label="Konum"><ol><li><a href="#">Çalışma alanı</a></li><li><span aria-current="page">Özet</span></li></ol></nav>
+          <div class="pg-head">
+            <div class="kl-stack is-tight">
+              <h1 class="kl-title">Günaydın, <em>Enes</em></h1>
+              <p class="kl-muted" style="margin:0">Bu hafta 3 proje yayına hazır.</p>
+            </div>
+            <div class="kl-row">
+              <button class="kl-btn is-sm" type="button" data-kl-open="cmd"><svg class="kl-ico"><use href="#i-search"/></svg>Ara<kbd class="kl-kbd">Ctrl K</kbd></button>
+              <button class="kl-btn is-sm is-primary" type="button" data-kl-open="new"><svg class="kl-ico"><use href="#i-plus"/></svg>Yeni proje</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="kl-stats" aria-label="Bu hafta">
+          <div class="kl-stat">
+            <div class="kl-stat-head"><span class="kl-stat-label">Aktif proje</span><span class="kl-stat-ic"><svg class="kl-ico"><use href="#i-folder"/></svg></span></div>
+            <p class="kl-stat-value">24</p>
+            <span class="kl-stat-delta is-up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>3 yeni <span>bu hafta</span></span>
+          </div>
+          <div class="kl-stat">
+            <div class="kl-stat-head"><span class="kl-stat-label">Derleme süresi</span><span class="kl-stat-ic"><svg class="kl-ico"><use href="#i-clock"/></svg></span></div>
+            <p class="kl-stat-value">42<small>sn</small></p>
+            <span class="kl-stat-delta is-up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>%18 <span>daha hızlı</span></span>
+          </div>
+          <div class="kl-stat">
+            <div class="kl-stat-head"><span class="kl-stat-label">Hata oranı</span><span class="kl-stat-ic"><svg class="kl-ico"><use href="#i-chart"/></svg></span></div>
+            <p class="kl-stat-value">0,4<small>%</small></p>
+            <span class="kl-stat-delta is-down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 9v8H9"/></svg>0,1 puan <span>arttı</span></span>
+          </div>
+        </section>
+
+        <div class="pg-main">
+          <section class="kl-card" aria-labelledby="proj-t">
+            <div class="kl-card-head">
+              <div><h2 class="kl-card-title" id="proj-t">Projeler</h2><p class="kl-card-desc">Satıra tıkla, ayrıntı yanda açılır.</p></div>
+              <div class="kl-tabs is-sm" data-kl-segmented aria-label="Filtre" id="filter">
+                <button class="kl-tab" type="button" aria-checked="true" data-f="all">Tümü</button>
+                <button class="kl-tab" type="button" aria-checked="false" data-f="live">Yayında</button>
+                <button class="kl-tab" type="button" aria-checked="false" data-f="draft">Taslak</button>
+              </div>
+            </div>
+            <label class="kl-search" style="margin-bottom:var(--kl-space-4)">
+              <svg class="kl-ico"><use href="#i-search"/></svg>
+              <input class="kl-input" type="search" id="q" placeholder="Projelerde ara" aria-label="Projelerde ara">
+              <button class="kl-search-clear" type="button" aria-label="Aramayı temizle" hidden><svg class="kl-ico"><use href="#i-x"/></svg></button>
+            </label>
+            <div class="kl-table-wrap">
+              <table class="kl-table">
+                <caption class="kl-sr">Projeler</caption>
+                <thead><tr><th>Proje</th><th>Durum</th><th>Sahip</th><th class="is-num">Boyut</th></tr></thead>
+                <tbody id="rows"></tbody>
+              </table>
+            </div>
+            <div class="kl-empty" id="empty" hidden>
+              <span class="kl-empty-icon"><svg class="kl-ico"><use href="#i-search"/></svg></span>
+              <p class="kl-empty-title">Eşleşen proje yok</p>
+              <p class="kl-muted kl-small" style="margin:0">Aramayı ya da filtreyi değiştir.</p>
+            </div>
+            <div class="pg-table-foot">
+              <span class="kl-small kl-muted" id="count"></span>
+              <nav class="kl-pager" aria-label="Sayfalar">
+                <button class="kl-page-btn" type="button" aria-label="Önceki sayfa" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+                <button class="kl-page-btn" type="button" aria-current="page">1</button>
+                <button class="kl-page-btn" type="button">2</button>
+                <button class="kl-page-btn" type="button">3</button>
+                <button class="kl-page-btn" type="button" aria-label="Sonraki sayfa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+              </nav>
+            </div>
+          </section>
+
+          <div class="kl-stack">
+            <section class="kl-card is-loud">
+              <div class="kl-card-head"><div><h2 class="kl-card-title">Kurulumu bitir</h2><p class="kl-card-desc">2 adım kaldı.</p></div><span class="kl-badge is-acc">%50</span></div>
+              <ol class="kl-steps is-vertical" aria-label="Kurulum">
+                <li class="kl-step is-done"><span class="kl-step-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="kl-step-label">Hesap oluştur</span></li>
+                <li class="kl-step is-done"><span class="kl-step-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="kl-step-label">İlk projeyi ekle</span></li>
+                <li class="kl-step" aria-current="step"><span class="kl-step-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="kl-step-label">Ekibini davet et<small>Birlikte çalışmak için</small></span></li>
+                <li class="kl-step"><span class="kl-step-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="kl-step-label">Alan adı bağla</span></li>
+              </ol>
+              <div class="kl-card-foot"><button class="kl-btn is-sm is-ghost" type="button">Sonra</button><button class="kl-btn is-sm" type="button" id="invite">Davet et</button></div>
+            </section>
+
+            <section class="kl-card" aria-labelledby="act-t">
+              <div class="kl-card-head"><h2 class="kl-card-title" id="act-t">Son etkinlik</h2></div>
+              <ol class="kl-timeline">
+                <li class="kl-tl-item"><span class="kl-tl-dot kl-avatar" aria-hidden="true">AY</span><div class="kl-tl-body"><p class="kl-tl-title"><b>Ayşe</b> blazon için inceleme istedi</p><span class="kl-tl-time">5 dk önce</span></div></li>
+                <li class="kl-tl-item"><span class="kl-tl-dot is-ok" aria-hidden="true"><svg class="kl-ico"><use href="#i-check"/></svg></span><div class="kl-tl-body"><p class="kl-tl-title"><b>zihin</b> yayına alındı</p><span class="kl-tl-time">1 saat önce</span></div></li>
+                <li class="kl-tl-item"><span class="kl-tl-dot is-pri" aria-hidden="true"><svg class="kl-ico"><use href="#i-star"/></svg></span><div class="kl-tl-body"><p class="kl-tl-title"><b>Mert</b> keyboard-watcher oluşturdu</p><span class="kl-tl-time">Dün 18:40</span></div></li>
+              </ol>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <nav class="kl-tabbar" aria-label="Alt menü">
+    <a class="kl-tabbar-item" href="#" aria-current="page"><span class="kl-tabbar-pill"><svg class="kl-ico"><use href="#i-home"/></svg></span>Özet</a>
+    <a class="kl-tabbar-item" href="#"><span class="kl-tabbar-pill"><svg class="kl-ico"><use href="#i-folder"/></svg></span>Projeler</a>
+    <a class="kl-tabbar-item" href="#"><span class="kl-tabbar-pill"><svg class="kl-ico"><use href="#i-inbox"/></svg></span>Gelen</a>
+    <a class="kl-tabbar-item" href="#"><span class="kl-tabbar-pill"><svg class="kl-ico"><use href="#i-gear"/></svg></span>Ayarlar</a>
+  </nav>
+
+  <!-- project detail -->
+  <dialog class="kl-drawer" id="detail" aria-labelledby="detail-t">
+    <div class="kl-drawer-head"><h2 class="kl-drawer-title" id="detail-t">Proje</h2>
+      <div class="kl-menu-wrap">
+        <button class="kl-btn is-ghost is-icon is-sm" type="button" aria-haspopup="menu" aria-label="Diğer işlemler"><svg class="kl-ico"><use href="#i-dots"/></svg></button>
+        <div class="kl-pop kl-menu is-end">
+          <button class="kl-menu-item" type="button"><svg class="kl-ico"><use href="#i-edit"/></svg>Yeniden adlandır</button>
+          <hr class="kl-menu-sep">
+          <button class="kl-menu-item is-danger" type="button" id="del"><svg class="kl-ico"><use href="#i-trash"/></svg>Sil</button>
+        </div>
+      </div>
+      <button class="kl-btn is-ghost is-icon is-sm" type="button" data-kl-close aria-label="Kapat"><svg class="kl-ico"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="kl-drawer-body kl-stack">
+      <div class="kl-row is-tight" id="detail-badges"></div>
+      <div class="kl-field"><label class="kl-label" for="d-name">Ad</label><input class="kl-input" id="d-name"></div>
+      <div class="kl-field"><label class="kl-label" for="d-tags">Etiketler</label>
+        <div class="kl-tag-input"><input id="d-tags" placeholder="Etiket ekle"></div></div>
+      <div class="kl-field"><label class="kl-label" for="d-seats">Koltuk</label>
+        <div class="kl-number kl-w-sm">
+          <button class="kl-number-btn" type="button" data-kl-dec aria-label="Azalt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+          <input id="d-seats" type="number" value="3" min="1" max="50">
+          <button class="kl-number-btn" type="button" data-kl-inc aria-label="Artır"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
+        </div></div>
+      <div class="kl-list">
+        <div class="kl-setting"><span class="kl-setting-text">Herkese açık<small>Bağlantısı olan görebilir</small></span>
+          <label class="kl-switch"><input type="checkbox" role="switch" aria-label="Herkese açık"><span class="kl-switch-track"><span class="kl-switch-knob"></span></span></label></div>
+        <div class="kl-setting"><span class="kl-setting-text">Otomatik yayınla</span>
+          <label class="kl-switch"><input type="checkbox" role="switch" aria-label="Otomatik yayınla" checked><span class="kl-switch-track"><span class="kl-switch-knob"></span></span></label></div>
+      </div>
+    </div>
+    <div class="kl-drawer-foot"><button class="kl-btn is-sm is-ghost" type="button" data-kl-close>Vazgeç</button><button class="kl-btn is-sm is-primary" type="button" data-kl-close id="save">Kaydet</button></div>
+  </dialog>
+
+  <!-- new project -->
+  <dialog class="kl-modal" id="new" aria-labelledby="new-t">
+    <h2 class="kl-modal-title" id="new-t">Yeni proje</h2>
+    <div class="kl-stack">
+      <div class="kl-field"><label class="kl-label" for="n-name">Ad</label><input class="kl-input" id="n-name" placeholder="ör. demet"></div>
+      <div class="kl-field"><label class="kl-label" for="n-fw">Çerçeve</label>
+        <select class="kl-select" id="n-fw"><option>Tauri + React</option><option>Vite + React</option><option>Düz HTML</option></select></div>
+      <label class="kl-drop">
+        <input type="file">
+        <span class="kl-drop-icon"><svg class="kl-ico" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+        <span class="kl-drop-title">Simge bırak ya da <u>seç</u></span>
+        <span class="kl-drop-hint">SVG ya da PNG, kare</span>
+        <span class="kl-tags kl-drop-files"></span>
+      </label>
+    </div>
+    <div class="kl-modal-actions"><button class="kl-btn is-sm is-ghost" type="button" data-kl-close>Vazgeç</button><button class="kl-btn is-sm is-primary" type="button" data-kl-close id="create">Oluştur</button></div>
+  </dialog>
+
+  <!-- command palette -->
+  <dialog class="kl-cmd" id="cmd" data-kl-hotkey="k" aria-label="Komut paleti">
+    <div class="kl-cmd-search"><svg class="kl-ico"><use href="#i-search"/></svg><input class="kl-cmd-input" placeholder="Komut ya da proje ara…" aria-label="Komut ara"></div>
+    <div class="kl-cmd-list" id="cmd-list"></div>
+    <p class="kl-cmd-empty" hidden>Sonuç yok.</p>
+    <div class="kl-cmd-foot" aria-hidden="true"><span><kbd class="kl-kbd">↑</kbd><kbd class="kl-kbd">↓</kbd>gez</span><span><kbd class="kl-kbd">Enter</kbd>aç</span><span><kbd class="kl-kbd">Esc</kbd>kapat</span></div>
+  </dialog>
+
+  <script type="module">
+    import { bind, toast } from "../ui/spring.js";
+
+    const projects = [
+      { name: "zihin", status: "live", owner: "Enes", size: "12,4 MB", tags: ["not", "tauri"] },
+      { name: "blazon", status: "review", owner: "Ayşe", size: "3,1 MB", tags: ["logo"] },
+      { name: "keyboard-watcher", status: "draft", owner: "Mert", size: "860 KB", tags: [] },
+      { name: "demet", status: "live", owner: "Enes", size: "5,6 MB", tags: ["web"] },
+      { name: "apex7-oled-gifler", status: "draft", owner: "Enes", size: "1,2 MB", tags: ["donanım"] },
+    ];
+    const BADGE = { live: '<span class="kl-badge is-ok">Yayında</span>', review: '<span class="kl-badge is-warn">İncelemede</span>', draft: '<span class="kl-badge is-quiet">Taslak</span>' };
+    const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    let filter = "all", query = "";
+
+    const rows = document.getElementById("rows"), empty = document.getElementById("empty"), count = document.getElementById("count");
+    const render = () => {
+      const q = query.toLocaleLowerCase("tr");
+      const list = projects.filter((p) => (filter === "all" || p.status === filter) && p.name.includes(q));
+      rows.innerHTML = list.map((p, i) => `<tr class="pg-row" data-i="${projects.indexOf(p)}" tabindex="0"><td><span class="pg-name"><span class="kl-avatar is-sm">${esc(p.name.slice(0, 2).toUpperCase())}</span>${esc(p.name)}</span></td><td>${BADGE[p.status]}</td><td class="is-dim">${esc(p.owner)}</td><td class="is-num">${p.size}</td></tr>`).join("");
+      rows.closest(".kl-table-wrap").hidden = !list.length; empty.hidden = !!list.length;
+      count.textContent = `${list.length} / ${projects.length} proje`;
+    };
+    document.getElementById("filter").addEventListener("kl-change", (e) => { filter = e.detail.tab.dataset.f; render(); });
+    document.getElementById("q").addEventListener("input", (e) => { query = e.target.value.trim(); render(); });
+
+    // detail drawer
+    const detail = document.getElementById("detail"); let current = null;
+    const openDetail = (i) => {
+      current = projects[i];
+      document.getElementById("detail-t").textContent = current.name;
+      document.getElementById("detail-badges").innerHTML = BADGE[current.status] + `<span class="kl-badge is-quiet">${esc(current.owner)}</span>`;
+      document.getElementById("d-name").value = current.name;
+      const ti = detail.querySelector(".kl-tag-input");
+      ti.querySelectorAll(".kl-tag").forEach((t) => t.remove());
+      const input = ti.querySelector("input");
+      current.tags.forEach((t) => { const el = document.createElement("span"); el.className = "kl-tag"; el.innerHTML = `<span>${esc(t)}</span><button class="kl-tag-x" type="button" aria-label="${esc(t)} kaldır"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`; input.before(el); });
+      detail.showModal();
+    };
+    rows.addEventListener("click", (e) => { const tr = e.target.closest("tr[data-i]"); if (tr) openDetail(+tr.dataset.i); });
+    rows.addEventListener("keydown", (e) => { const tr = e.target.closest("tr[data-i]"); if (tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openDetail(+tr.dataset.i); } });
+    document.getElementById("save").addEventListener("click", () => toast(`${current.name} kaydedildi`, { tone: "ok" }));
+    document.getElementById("del").addEventListener("click", () => { detail.close(); toast(`${current.name} silindi`, { tone: "bad" }); });
+    document.getElementById("create").addEventListener("click", () => toast("Proje oluşturuldu", { tone: "ok" }));
+    document.getElementById("invite").addEventListener("click", () => toast("Davet bağlantısı kopyalandı"));
+
+    // command palette: projects + actions
+    const cmdList = document.getElementById("cmd-list");
+    cmdList.innerHTML = '<div class="kl-cmd-group">Projeler</div>' +
+      projects.map((p, i) => `<button class="kl-cmd-item" type="button" data-open="${i}"><svg class="kl-ico"><use href="#i-folder"/></svg>${esc(p.name)}</button>`).join("") +
+      '<div class="kl-cmd-group">İşlemler</div>' +
+      '<button class="kl-cmd-item" type="button" data-act="new" data-keywords="ekle oluştur"><svg class="kl-ico"><use href="#i-plus"/></svg>Yeni proje</button>' +
+      '<button class="kl-cmd-item" type="button" data-act="theme" data-keywords="koyu açık dark light"><svg class="kl-ico"><use href="#i-moon"/></svg>Temayı değiştir</button>';
+    cmdList.addEventListener("click", (e) => {
+      const b = e.target.closest(".kl-cmd-item"); if (!b) return;
+      if (b.dataset.open) setTimeout(() => openDetail(+b.dataset.open));
+      if (b.dataset.act === "new") setTimeout(() => document.getElementById("new").showModal());
+      if (b.dataset.act === "theme") toggleTheme();
+    });
+
+    const root = document.documentElement, themeBtn = document.getElementById("theme");
+    const dark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    const icon = () => themeBtn.querySelector("use").setAttribute("href", dark() ? "#i-sun" : "#i-moon");
+    const toggleTheme = () => { root.dataset.theme = dark() ? "light" : "dark"; icon(); };
+    themeBtn.addEventListener("click", toggleTheme); icon();
+
+    render();
+    bind();
+  </script>
+</body>
+</html>

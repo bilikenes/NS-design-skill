@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demet · NS Design tanıtım şablonu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Nunito:ital,wght@1,800;1,900&display=swap">
+  <link rel="stylesheet" href="../ui/tokens.css">
+  <link rel="stylesheet" href="../ui/ui.css">
+  <style>
+    /* page-only layout, tokens only */
+    .lp-hero { display: grid; gap: var(--kl-space-10); grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; padding-top: var(--kl-space-8); }
+    @media (max-width: 880px) { .lp-hero { grid-template-columns: minmax(0, 1fr); } }
+    .lp-hero .kl-display { font-size: clamp(var(--kl-text-3xl), 8vw, 64px); }
+    .lp-proof { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kl-space-3); }
+    .lp-shot { rotate: 1.5deg; }
+    .lp-shot .kl-card-head { margin-bottom: var(--kl-space-3); }
+    .lp-sticker { position: absolute; top: -18px; right: 18px; rotate: 6deg; }
+    .lp-feature-ic { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: var(--kl-space-3); border: var(--kl-bw) solid var(--kl-stroke); border-radius: var(--kl-r); background: var(--kl-pri-wash); box-shadow: var(--kl-sh-sm); }
+    .lp-feature-ic.is-tilt-l { rotate: -5deg; }
+    .lp-feature-ic.is-tilt-r { rotate: 4deg; }
+    .lp-feature-ic svg { width: 22px; height: 22px; }
+    .lp-center { align-items: center; text-align: center; }
+    .lp-center .kl-lead { margin-inline: auto; }
+    .lp-price { position: relative; display: flex; flex-direction: column; gap: var(--kl-space-4); }
+    .lp-price-amount { margin: 0; font: italic 900 var(--kl-text-3xl)/1 var(--kl-font-display); }
+    .lp-price-amount [data-price] { display: inline-block; }
+    .lp-price-amount small { font-size: var(--kl-text-md); color: var(--kl-dim); }
+    .lp-price ul { display: grid; gap: var(--kl-space-2); margin: 0; padding: 0; list-style: none; font-weight: 600; }
+    .lp-price li { display: flex; gap: var(--kl-space-2); }
+    .lp-price li svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--kl-line); }
+    .lp-price .kl-btn { margin-top: auto; }
+    .lp-cta { display: grid; gap: var(--kl-space-4); justify-items: center; padding: var(--kl-space-10) var(--kl-space-6); text-align: center; background: var(--kl-pri-wash); }
+    .lp-cta form { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--kl-space-3); width: 100%; }
+    .lp-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--kl-space-4); padding: var(--kl-space-8) 0 0; border-top: var(--kl-bw-thin) solid var(--kl-hair); color: var(--kl-dim); font-size: var(--kl-text-sm); }
+    .lp-foot a { color: var(--kl-dim); }
+  </style>
+</head>
+<body class="kl-page">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .5 3.2 2 3.5 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  </svg>
+
+  <nav class="kl-nav" aria-label="Ana menü">
+    <a class="kl-nav-brand" href="#"><span>De<em>met</em></span></a>
+    <div class="kl-nav-links">
+      <a class="kl-nav-link" href="#ozellik">Özellikler</a>
+      <a class="kl-nav-link" href="#fiyat">Fiyatlar</a>
+      <a class="kl-nav-link" href="#sss">SSS</a>
+    </div>
+    <div class="kl-nav-actions">
+      <button class="kl-btn is-icon is-sm is-ghost" id="theme" type="button" aria-label="Temayı değiştir"><svg class="kl-ico"><use href="#i-moon"/></svg></button>
+      <a class="kl-btn is-sm" href="gallery.html">Giriş</a>
+    </div>
+  </nav>
+
+  <main class="kl-container kl-stack" style="gap:var(--kl-space-16)">
+    <!-- hero: one display, one primary action, a product shot built from real components -->
+    <section class="lp-hero">
+      <div class="kl-stack">
+        <p class="kl-eyebrow">Ekipler için not defteri</p>
+        <h1 class="kl-display">Fikirleri <em>demetle</em>, gerisini unut.</h1>
+        <p class="kl-lead">Notlar, görevler ve kararlar tek yerde. Çevrimdışı çalışır, açıldığında herkesle eşitlenir.</p>
+        <div class="kl-row">
+          <a class="kl-btn is-primary is-lg" href="#fiyat">Ücretsiz başla<svg class="kl-ico"><use href="#i-arrow"/></svg></a>
+          <a class="kl-btn is-ghost is-lg" href="#ozellik">Nasıl çalışır?</a>
+        </div>
+        <div class="lp-proof">
+          <span class="kl-avatars"><span class="kl-avatar is-sm">A</span><span class="kl-avatar is-sm">M</span><span class="kl-avatar is-sm">S</span><span class="kl-avatar is-sm">E</span></span>
+          <span class="kl-small kl-muted"><b>1.200+</b> ekip her gün kullanıyor</span>
+        </div>
+      </div>
+
+      <div class="lp-shot" aria-hidden="true">
+        <div class="kl-card is-loud" style="position:relative">
+          <span class="kl-badge is-acc lp-sticker">Yeni</span>
+          <div class="kl-card-head"><div><p class="kl-card-title">Bu haftanın planı</p><p class="kl-card-desc">3 / 5 tamamlandı</p></div><span class="kl-avatars"><span class="kl-avatar is-sm">A</span><span class="kl-avatar is-sm">E</span></span></div>
+          <div class="kl-stack is-tight">
+            <div class="kl-progress" data-value=".6"><i></i></div>
+            <div class="kl-list" style="margin-top:var(--kl-space-3)">
+              <label class="kl-list-option"><input type="checkbox" checked tabindex="-1"><span class="kl-list-text">Tasarım incelemesi<small>Ayşe · Salı</small></span><svg class="kl-list-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></label>
+              <label class="kl-list-option"><input type="checkbox" checked tabindex="-1"><span class="kl-list-text">Sürüm notları</span><svg class="kl-list-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></label>
+              <label class="kl-list-option"><input type="checkbox" tabindex="-1"><span class="kl-list-text">Yayına al<small>Cuma</small></span><svg class="kl-list-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- features: three quiet cards, icon tiles tilt a little for the hand-drawn feel -->
+    <section class="kl-stack is-loose" id="ozellik">
+      <div class="kl-stack is-tight lp-center">
+        <p class="kl-eyebrow">Neden Demet</p>
+        <h2 class="kl-title">Az ayar, <em>çok iş</em></h2>
+      </div>
+      <div class="kl-grid cols-3">
+        <article class="kl-card"><span class="lp-feature-ic is-tilt-l"><svg class="kl-ico"><use href="#i-bolt"/></svg></span><h3 class="kl-h2">Anında açılır</h3><p class="kl-muted">Masaüstü uygulaması 40 MB, açılışı bir saniyenin altında.</p></article>
+        <article class="kl-card"><span class="lp-feature-ic is-tilt-r"><svg class="kl-ico"><use href="#i-lock"/></svg></span><h3 class="kl-h2">Önce cihazında</h3><p class="kl-muted">Notların önce diskine yazılır; bulut sadece eşitleme için.</p></article>
+        <article class="kl-card"><span class="lp-feature-ic is-tilt-l"><svg class="kl-ico"><use href="#i-users"/></svg></span><h3 class="kl-h2">Ekiple birlikte</h3><p class="kl-muted">Aynı sayfada aynı anda yaz, kim neyi değiştirdi gör.</p></article>
+      </div>
+    </section>
+
+    <!-- how it works: horizontal steps -->
+    <section class="kl-card">
+      <div class="kl-card-head"><div><h2 class="kl-card-title">Üç adımda başla</h2><p class="kl-card-desc">Kurulum iki dakika sürer.</p></div></div>
+      <ol class="kl-steps" aria-label="Başlangıç">
+        <li class="kl-step is-done"><span class="kl-step-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="kl-step-label">İndir<small>Windows, macOS, Linux</small></span></li>
+        <li class="kl-step" aria-current="step"><span class="kl-step-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="kl-step-label">Ekibini çağır<small>Bağlantı ile</small></span></li>
+        <li class="kl-step"><span class="kl-step-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="kl-step-label">Yazmaya başla</span></li>
+      </ol>
+    </section>
+
+    <!-- pricing: the recommended plan is the one loud card -->
+    <section class="kl-stack is-loose" id="fiyat">
+      <div class="kl-stack is-tight lp-center">
+        <p class="kl-eyebrow">Fiyatlar</p>
+        <h2 class="kl-title">Büyüdükçe öde</h2>
+        <div class="kl-tabs is-sm" data-kl-segmented aria-label="Ödeme dönemi" id="period">
+          <button class="kl-tab" type="button" aria-checked="true" data-m="1">Aylık</button>
+          <button class="kl-tab" type="button" aria-checked="false" data-m="0.8">Yıllık <span class="kl-badge is-acc">−%20</span></button>
+        </div>
+      </div>
+      <div class="kl-grid cols-3">
+        <article class="kl-card lp-price">
+          <div><h3 class="kl-h2">Kişisel</h3><p class="kl-muted kl-small" style="margin:0">Tek başına çalışanlar için</p></div>
+          <p class="lp-price-amount">₺0<small> / ay</small></p>
+          <ul><li><svg class="kl-ico"><use href="#i-check"/></svg>Sınırsız not</li><li><svg class="kl-ico"><use href="#i-check"/></svg>2 cihaz</li></ul>
+          <a class="kl-btn is-block" href="#">Başla</a>
+        </article>
+        <article class="kl-card is-loud lp-price">
+          <span class="kl-badge is-acc lp-sticker">En çok seçilen</span>
+          <div><h3 class="kl-h2">Ekip</h3><p class="kl-muted kl-small" style="margin:0">10 kişiye kadar</p></div>
+          <p class="lp-price-amount"><span data-price="149">₺149</span><small> / kişi / ay</small></p>
+          <ul><li><svg class="kl-ico"><use href="#i-check"/></svg>Her şey Kişisel'de</li><li><svg class="kl-ico"><use href="#i-check"/></svg>Ortak alanlar</li><li><svg class="kl-ico"><use href="#i-check"/></svg>Sürüm geçmişi</li></ul>
+          <a class="kl-btn is-primary is-block" href="#">14 gün dene</a>
+        </article>
+        <article class="kl-card lp-price">
+          <div><h3 class="kl-h2">Kurum</h3><p class="kl-muted kl-small" style="margin:0">Güvenlik ve destek</p></div>
+          <p class="lp-price-amount"><span data-price="299">₺299</span><small> / kişi / ay</small></p>
+          <ul><li><svg class="kl-ico"><use href="#i-check"/></svg>SSO ve denetim kaydı</li><li><svg class="kl-ico"><use href="#i-check"/></svg>Öncelikli destek</li></ul>
+          <a class="kl-btn is-block" href="#">Bize yaz</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- faq -->
+    <section class="kl-stack is-loose" id="sss">
+      <div class="kl-stack is-tight lp-center"><p class="kl-eyebrow">SSS</p><h2 class="kl-title">Sık sorulanlar</h2></div>
+      <div class="kl-accordion" data-kl-single style="max-width:720px;width:100%;margin-inline:auto">
+        <details class="kl-disclosure"><summary><span class="kl-disclosure-title">İnternet olmadan çalışır mı?</span><span class="kl-disclosure-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="kl-disclosure-body">Evet. Her şey önce cihazına yazılır, bağlanınca eşitlenir.</div></details>
+        <details class="kl-disclosure"><summary><span class="kl-disclosure-title">Verilerimi dışa aktarabilir miyim?</span><span class="kl-disclosure-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="kl-disclosure-body">Markdown ya da JSON olarak, tek tıkla.</div></details>
+        <details class="kl-disclosure"><summary><span class="kl-disclosure-title">Planımı sonra değiştirebilir miyim?</span><span class="kl-disclosure-chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="kl-disclosure-body">İstediğin zaman. Fark gün hesabıyla yansıtılır.</div></details>
+      </div>
+    </section>
+
+    <!-- closing call to action -->
+    <section class="kl-card is-loud lp-cta">
+      <h2 class="kl-title">Bugün <em>ilk demetini</em> oluştur</h2>
+      <p class="kl-muted" style="margin:0">Kredi kartı gerekmez.</p>
+      <form id="signup" class="kl-w-lg">
+        <input class="kl-input kl-grow" type="email" required placeholder="E-posta adresin" aria-label="E-posta adresin">
+        <button class="kl-btn is-primary" type="submit">Başla</button>
+      </form>
+    </section>
+
+    <footer class="lp-foot">
+      <span>© 2026 Demet · NS Design ile yapıldı</span>
+      <span class="kl-row is-tight"><a href="#">Gizlilik</a><a href="#">Koşullar</a><a href="gallery.html">Bileşenler</a></span>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { bind, toast, pop } from "../ui/spring.js";
+    bind();
+    document.getElementById("period").addEventListener("kl-change", (e) => {
+      const m = +e.detail.tab.dataset.m;
+      document.querySelectorAll("[data-price]").forEach((el) => { el.textContent = "₺" + Math.round(+el.dataset.price * m); pop(el, { amount: 0.2 }); });
+    });
+    document.getElementById("signup").addEventListener("submit", (e) => { e.preventDefault(); toast("Harika! Gelen kutunu kontrol et.", { tone: "ok" }); e.target.reset(); });
+    const root = document.documentElement, themeBtn = document.getElementById("theme");
+    const dark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    const icon = () => themeBtn.querySelector("use").setAttribute("href", dark() ? "#i-sun" : "#i-moon");
+    themeBtn.addEventListener("click", () => { root.dataset.theme = dark() ? "light" : "dark"; icon(); }); icon();
+  </script>
+</body>
+</html>
