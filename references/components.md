@@ -28,7 +28,7 @@ Add `data-kl-static` to opt a button out of the squash. Icons: any outline SVG a
   …
   <CardFoot><Button size="sm">Kaydet</Button></CardFoot>
 </Card>
-<Card loud>…</Card>   {/* ink outline + offset shadow: one per screen */}
+<Card loud>…</Card>   {/* thick ink outline and larger offset: one per screen */}
 ```
 ```html
 <article class="kl-card">

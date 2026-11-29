@@ -113,7 +113,7 @@ Centred `Card is-loud` at most 400px wide, `.kl-title` (not display), fields, on
 
 | Don't | Do |
 |---|---|
-| Every card loud | One loud card, the rest quiet hairline cards |
+| Every card loud | One loud card. Give the other cards a hairline border and a small solid offset. |
 | Two violet buttons side by side | Primary + plain or ghost |
 | Pink section backgrounds | `--kl-pri-wash` for a tinted section |
 | A new colour for a category | Badge tones (`ok`, `warn`, `bad`, `pri`, `acc`, `quiet`) |

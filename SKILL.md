@@ -51,7 +51,7 @@ Re-running the installer updates the copied files. Changes to the system go into
 
 1. **Tokens only.** No hex/rgb/hsl, no `font-family`, no gradients, no blurred shadows in app code. Use `var(--kl-*)`. The list is in `references/tokens.md`.
 2. **Two tones and a line.** Every surface is a flat fill plus an outline: `--kl-bw` (3px) on controls and loud cards, `--kl-bw-mid` (2.5px) on small parts, `--kl-bw-thin` (1.5px `--kl-hair`) on quiet cards and dividers. Outlines use `--kl-stroke`, text uses `--kl-ink`; never swap them. In dark mode the text turns light but the stroke stays near-black, which is what keeps the sticker look.
-3. **Shadows are solid offsets**: `--kl-sh` (6/7px in `--kl-shadow`, lavender or night violet), `--kl-sh-sm` (3/4px), `--kl-sh-ink` / `--kl-sh-ink-sm` (stroke colour, for filled primary/danger buttons and active nav). Never blur.
+3. **Shadows are solid offsets**: `--kl-sh` (6/7px in `--kl-shadow`, lavender or night violet), `--kl-sh-sm` (3/4px), `--kl-sh-ink` / `--kl-sh-ink-sm` (stroke colour, for filled primary/danger buttons and active nav). Use the small solid offset on standard cards and the larger offset on the loud card. Never blur.
 4. **Surfaces, back to front:** `--kl-paper` (page) → `--kl-card` (cards, popovers, modal) → `--kl-control` (buttons, inputs, boxes, lists, tab bars). Hover is `--kl-hover`; a selected surface is `--kl-pri-wash`.
 5. **Pink is for accents only**: focus ring, radio dot, progress fill, caret, error text (`--kl-acc-text`), the eyebrow, a count badge. Never a large background.
 6. **Violet is the "on" colour**: primary button, switch on, checked box, selected tab/option/chip, active nav item (`--kl-pri`, text on it `--kl-on-pri`). One primary button per view.
