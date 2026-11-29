@@ -235,10 +235,10 @@ export default function App() {
             <EmptyState icon={<I d={ic.folder} />} title="Henüz proje yok" action={<Button variant="primary" size="sm">Proje oluştur</Button>}>İlk projeni oluşturarak başla.</EmptyState>
           </Card>
 
-          <Card loud>
+          <Card>
             <div className="kl-row is-nowrap">
               <Avatar name="Enes B" />
-              <div className="kl-grow"><p className="kl-card-title">Vurgulu kart</p><p className="kl-muted kl-small" style={{ margin: 0 }}>Sayfa başına bir tane.</p></div>
+              <div className="kl-grow"><p className="kl-card-title">Başlıklı kart</p><p className="kl-muted kl-small" style={{ margin: 0 }}>Başlık, açıklama ve işlem düğmeleri.</p></div>
             </div>
             <CardFoot><Button size="sm" variant="ghost">Sonra</Button><Button size="sm" variant="danger" onClick={() => setOpen(true)}>Sil…</Button></CardFoot>
           </Card>

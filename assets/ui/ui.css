@@ -85,8 +85,7 @@
 .kl-btn svg { width: 18px; height: 18px; flex: none; }
 
 /* ================= card ================= */
-.kl-card { min-width: 0; padding: var(--kl-space-5); border: var(--kl-bw-thin) solid var(--kl-hair); border-radius: var(--kl-r-lg); background: var(--kl-card); box-shadow: var(--kl-sh-sm); }
-.kl-card.is-loud { border: var(--kl-bw) solid var(--kl-stroke); box-shadow: var(--kl-sh); }
+.kl-card { min-width: 0; padding: var(--kl-space-5); border: var(--kl-bw) solid var(--kl-stroke); border-radius: var(--kl-r-lg); background: var(--kl-card); box-shadow: var(--kl-sh); }
 .kl-card.is-flush { padding: 0; overflow: hidden; }
 .kl-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--kl-space-3); margin-bottom: var(--kl-space-4); }
 .kl-card-title { margin: 0; font-size: var(--kl-text-md); font-weight: 800; }

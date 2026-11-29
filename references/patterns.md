@@ -6,7 +6,7 @@ The components make a screen look like NS Design. This file is about making it l
 
 1. **Who is here and what did they come to do?** One sentence. That task is the screen's job.
 2. **What is the one action?** It becomes the only primary (violet) button in view.
-3. **What is the one thing that matters most?** It becomes the loud card (`.kl-card.is-loud`) or the loud stat. Everything else is quiet.
+3. **What is the one thing that matters most?** Give it a prominent position, heading, or action. Keep the same frame across cards.
 4. **Which states exist?** Empty, loading, error, one item, many items, no permission. Design each; do not leave them to chance (section 6).
 5. **Where does it run?** Tauri desktop (dense, sidebar, Ctrl+K), web page (navbar, wider rhythm), phone (tab bar, one column, 375px).
 
@@ -17,7 +17,7 @@ If you cannot answer 2 and 3, the screen is doing too much: split it or ask the 
 | Element | Budget | Notes |
 |---|---|---|
 | `.kl-display` | 1 per page, web pages only | Apps use `.kl-title` for the screen title. Wrap one word in `<em>` for the violet line. |
-| Loud card / loud stat | 1 | The answer to question 3. A second loud thing makes both quiet. |
+| Focal area | 1 | Use placement and content to establish hierarchy. Cards share their frame. |
 | Primary button | 1 in view | On a long scrolling page, one per screenful (hero, pricing, closing call to action). |
 | Pink | 2 to 3 small spots | Eyebrow, a count badge, a sticker. Never a fill larger than a badge. |
 | Violet fills | State only | "On", "selected", "current", the primary action. Not decoration. |
@@ -43,7 +43,7 @@ Ready pages in `assets/demo/` show each recipe working, in light and dark, down 
   main.kl-shell-main > .kl-stack.is-loose
     header: crumbs, .kl-title with <em>name</em>, one-line status · right: [Ara Ctrl K] [primary: Yeni …]
     .kl-stats (3 to 4 tiles, at most one loud)
-    two columns: main card (segmented filter, search, table, pager) | side (loud "next step" card with Steps, Timeline)
+    two columns: main card (segmented filter, search, table, pager) | side ("next step" card with Steps, Timeline)
   nav.kl-tabbar (phones) · dialog.kl-cmd · dialog.kl-drawer (row details) · dialog.kl-modal (create)
 ```
 
@@ -59,27 +59,27 @@ One `Card` per topic with an `h2`, holding a `ListGroup` of `Setting` rows. Swit
 - More, or in clear groups: a full page wizard with `Steps` on top, one card per step, Back (ghost) and Next (primary) at the bottom right.
 
 ### Onboarding and first run
-An `EmptyState` with one primary action is the first screen of any list. On the home screen, a loud card with vertical `Steps` ("2 adım kaldı") guides setup and goes away when done.
+An `EmptyState` with one primary action is the first screen of any list. On the home screen, a card with vertical `Steps` ("2 adım kaldı") guides setup and goes away when done.
 
 ### Landing page (`landing.html`)
 ```
 nav.kl-nav (brand with <em>, 3 links, theme, ghost/plain sign-in)
 hero: 2 columns → left: eyebrow, display with <em>, lead, [primary lg + ghost lg], social proof (avatars + one number)
-                → right: a product shot built from real components in a loud card, tilted 1.5°, pink sticker badge
-features: centred eyebrow + title, kl-grid cols-3 of quiet cards, each with a tilted icon tile
+                → right: a product shot built from real components in a card, tilted 1.5°, pink sticker badge
+features: centred eyebrow + title, kl-grid cols-3 of cards, each with a tilted icon tile
 how it works: Steps in a card
-pricing: segmented monthly/yearly, cols-3, the recommended plan is the loud card with the sticker and the primary button
+pricing: segmented monthly/yearly, cols-3, the recommended plan gets the sticker and the primary button
 faq: Accordion single, max 720px, centred
-closing CTA: loud card in pri-wash, title with <em>, email + primary
+closing CTA: card in pri-wash, title with <em>, email + primary
 footer: hairline top, dim small text
 ```
 
 ### Sign in
-Centred `Card is-loud` at most 400px wide, `.kl-title` (not display), fields, one primary block button, a ghost text link below. Nothing else on the page except the brand.
+Centred `Card` at most 400px wide, `.kl-title` (not display), fields, one primary block button, a ghost text link below. Nothing else on the page except the brand.
 
 ## 5. The drawn character (what makes it NS Design, not just "a UI")
 
-- **Sticker logic:** flat fill, ink outline, solid offset shadow. Things that matter sit higher (bigger shadow); pressed things sink into their shadow.
+- **Sticker logic:** flat fill, ink outline, solid offset shadow. Cards share a thick ink outline and a full solid offset. Pressed controls sink into their shadow.
 - **One violet word:** titles get an `<em>` on the word that carries the meaning ("Günaydın, *Enes*", "Az ayar, *çok iş*").
 - **Dashed means "not yet":** step connectors to come, the dropzone, an empty slot. Solid means done or real.
 - **Small tilts** on decorative tiles and stickers (section 2 budget) make it feel hand placed. Controls and text never tilt.
@@ -113,7 +113,7 @@ Centred `Card is-loud` at most 400px wide, `.kl-title` (not display), fields, on
 
 | Don't | Do |
 |---|---|
-| Every card loud | One loud card. Give the other cards a hairline border and a small solid offset. |
+| Different frames in a card stack | Use the same outline, radius, and solid offset on each card. |
 | Two violet buttons side by side | Primary + plain or ghost |
 | Pink section backgrounds | `--kl-pri-wash` for a tinted section |
 | A new colour for a category | Badge tones (`ok`, `warn`, `bad`, `pri`, `acc`, `quiet`) |

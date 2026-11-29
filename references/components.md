@@ -28,7 +28,6 @@ Add `data-kl-static` to opt a button out of the squash. Icons: any outline SVG a
   …
   <CardFoot><Button size="sm">Kaydet</Button></CardFoot>
 </Card>
-<Card loud>…</Card>   {/* thick ink outline and larger offset: one per screen */}
 ```
 ```html
 <article class="kl-card">
@@ -37,7 +36,7 @@ Add `data-kl-static` to opt a button out of the squash. Icons: any outline SVG a
   <div class="kl-card-foot">…</div>
 </article>
 ```
-`flush` / `.is-flush` removes padding (for lists and tables inside).
+All cards share the same 3 px ink outline and 6 × 7 px solid offset. `loud` / `.is-loud` remains available as a compatibility marker. `flush` / `.is-flush` removes padding for lists and tables.
 
 ## Field, Input, Textarea
 

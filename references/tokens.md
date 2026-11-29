@@ -42,12 +42,12 @@ Contrast (checked): text on every surface 11:1 or more, dim on control 5.8:1 (da
 
 | Token | Value | Use |
 |---|---|---|
-| `--kl-bw` | 3px | stroke on controls, popovers, loud cards |
+| `--kl-bw` | 3px | stroke on controls, popovers, cards |
 | `--kl-bw-mid` | 2.5px | small parts: knobs, chips, avatars, indicators |
-| `--kl-bw-thin` | 1.5px | quiet cards, dividers (in `--kl-hair`) |
+| `--kl-bw-thin` | 1.5px | dividers (in `--kl-hair`) |
 | `--kl-r-sm` / `--kl-r` / `--kl-r-lg` / `--kl-r-pill` | 10 / 15 / 20 / 999px | options, small buttons / controls / cards, lists, modal / badges, chips, switch |
-| `--kl-sh` | `6px 7px 0 shadow` | buttons, loud cards, popovers, modal, toast |
-| `--kl-sh-sm` | `3px 4px 0 shadow` | standard cards, inputs, small buttons, tabs, lists |
+| `--kl-sh` | `6px 7px 0 shadow` | buttons, cards, popovers, modal, toast |
+| `--kl-sh-sm` | `3px 4px 0 shadow` | inputs, small buttons, tabs, lists |
 | `--kl-sh-ink` | `4px 5px 0 stroke` | filled (primary, danger) buttons, a checked choice card |
 | `--kl-sh-ink-sm` | `3px 4px 0 stroke` | small filled buttons, active nav item |
 

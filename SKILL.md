@@ -50,8 +50,8 @@ Re-running the installer updates the copied files. Changes to the system go into
 ## 2. Hard rules
 
 1. **Tokens only.** No hex/rgb/hsl, no `font-family`, no gradients, no blurred shadows in app code. Use `var(--kl-*)`. The list is in `references/tokens.md`.
-2. **Two tones and a line.** Every surface is a flat fill plus an outline: `--kl-bw` (3px) on controls and loud cards, `--kl-bw-mid` (2.5px) on small parts, `--kl-bw-thin` (1.5px `--kl-hair`) on quiet cards and dividers. Outlines use `--kl-stroke`, text uses `--kl-ink`; never swap them. In dark mode the text turns light but the stroke stays near-black, which is what keeps the sticker look.
-3. **Shadows are solid offsets**: `--kl-sh` (6/7px in `--kl-shadow`, lavender or night violet), `--kl-sh-sm` (3/4px), `--kl-sh-ink` / `--kl-sh-ink-sm` (stroke colour, for filled primary/danger buttons and active nav). Use the small solid offset on standard cards and the larger offset on the loud card. Never blur.
+2. **Two tones and a line.** Every surface is a flat fill plus an outline: `--kl-bw` (3px) on controls and cards, `--kl-bw-mid` (2.5px) on small parts, `--kl-bw-thin` (1.5px `--kl-hair`) on dividers. Outlines use `--kl-stroke`, text uses `--kl-ink`; never swap them. In dark mode the text turns light but the stroke stays near-black, which is what keeps the sticker look.
+3. **Shadows are solid offsets**: `--kl-sh` (6/7px in `--kl-shadow`, lavender or night violet), `--kl-sh-sm` (3/4px), `--kl-sh-ink` / `--kl-sh-ink-sm` (stroke colour, for filled primary/danger buttons and active nav). Use the same `--kl-sh` offset on every card, including cards stacked vertically. Never blur.
 4. **Surfaces, back to front:** `--kl-paper` (page) → `--kl-card` (cards, popovers, modal) → `--kl-control` (buttons, inputs, boxes, lists, tab bars). Hover is `--kl-hover`; a selected surface is `--kl-pri-wash`.
 5. **Pink is for accents only**: focus ring, radio dot, progress fill, caret, error text (`--kl-acc-text`), the eyebrow, a count badge. Never a large background.
 6. **Violet is the "on" colour**: primary button, switch on, checked box, selected tab/option/chip, active nav item (`--kl-pri`, text on it `--kl-on-pri`). One primary button per view.
@@ -65,11 +65,11 @@ Re-running the installer updates the copied files. Changes to the system go into
 
 Full method, recipes and the do/don't list: `references/patterns.md`. Read it before any new screen. In short:
 
-1. **Answer five questions:** who is here and what for; the **one action** (the only primary button in view); the **one thing that matters** (the only loud card or loud stat); which states exist (empty, loading, error, many, not allowed); where it runs (Tauri desktop, web, phone).
+1. **Answer five questions:** who is here and what for; the **one action** (the only primary button in view); the **one thing that matters** (the focal card or the emphasized stat); which states exist (empty, loading, error, many, not allowed); where it runs (Tauri desktop, web, phone).
 2. **Start from a template**, not a blank file: `assets/demo/dashboard.html` (desktop app shell: sidebar, stats, table with search and filter, row details in a drawer, Ctrl+K palette, create modal, tab bar on phones) or `assets/demo/landing.html` (hero with product shot, features, steps, pricing, FAQ, closing call to action). For single components, `gallery.html`.
-3. **Keep the budget per view:** one `.kl-display` (web pages only; apps use `.kl-title`), one loud card, one primary button, pink in two or three small spots, at most two tilted decorative shapes.
+3. **Keep the budget per view:** one `.kl-display` (web pages only; apps use `.kl-title`), one focal area, one primary button, pink in two or three small spots, at most two tilted decorative shapes.
 4. **Pick the container by size:** up to 4 fields in a `Modal`, a longer form or row details in a `Drawer`, grouped steps on a page with `Steps`. Lists start with an `EmptyState`; desktop apps with several screens get a `CommandPalette`.
-5. **Critique before done:** squint test (the loud thing is seen first, the primary action second), every reachable state, light, dark and 375px.
+5. **Critique before done:** squint test (the focal area is seen first, the primary action second), every reachable state, light, dark and 375px.
 
 ## 4. Choosing components
 
@@ -81,7 +81,6 @@ Full method, recipes and the do/don't list: `references/patterns.md`. Read it be
 | Icon-only | `<Button icon aria-label="…">` | `.kl-btn.is-icon` + `aria-label` |
 | Overflow actions (edit, copy, delete) | `<Menu trigger={…} items>` | `.kl-menu-wrap` > `button[aria-haspopup=menu]` + `.kl-pop.kl-menu` |
 | Group of content | `<Card>`, `<CardHead>`, `<CardFoot>` | `.kl-card`, `.kl-card-head`, `.kl-card-foot` |
-| The one thing that matters on a screen | `<Card loud>` | `.kl-card.is-loud` |
 | Text input with label / hint / error | `<Field>` + `<Input>` / `<Textarea>` | `.kl-field` > `.kl-label` + `.kl-input` + `.kl-hint` / `.kl-error` |
 | Search | `<SearchField>` | `label.kl-search` |
 | One of many (6+), or a compact pick | `<Select options>` (themed listbox) | `select.kl-select` (themed by `bind()`) |
@@ -153,7 +152,7 @@ Details and tuning: `references/motion.md`. In short:
 
 ## 8. Before you finish
 
-- [ ] Section 3 done: one primary and one loud thing per view, every reachable state designed, squint test passed
+- [ ] Section 3 done: one primary action and one focal area per view, consistent card frames, every reachable state designed, squint test passed
 - [ ] `npm run check:ui` passes with 0 errors (plain HTML: `node <skill-dir>/scripts/check-ui.mjs <dir>`)
 - [ ] Checked in light and dark
 - [ ] One primary (violet) button per view at most; pink only on accents
